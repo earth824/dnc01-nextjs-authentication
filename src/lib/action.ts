@@ -1,7 +1,7 @@
 'use server';
 
 import { LoginInput } from '@/app/login/page';
-import { signIn } from '@/lib/auth';
+import { auth, signIn } from '@/lib/auth';
 import { AuthError } from 'next-auth';
 import { isRedirectError } from 'next/dist/client/components/redirect-error';
 import { redirect } from 'next/navigation';
@@ -19,4 +19,8 @@ export const login = async (data: LoginInput) => {
     return { success: false };
   }
   redirect('/');
+};
+
+export const getProfile = async () => {
+  const session = await auth();
 };
